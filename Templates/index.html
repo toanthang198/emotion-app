@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Cảm xúc hôm nay của em</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎈 Hôm nay em cảm thấy thế nào?</h1>
+
+    <div class="buttons">
+      <button onclick="selectEmotion('vui')">😊 Vui</button>
+      <button onclick="selectEmotion('buồn')">😢 Buồn</button>
+      <button onclick="selectEmotion('tức giận')">😠 Tức giận</button>
+    </div>
+
+    <div class="record">
+      <button id="recordButton">🎙️ Ghi âm cảm xúc</button>
+      <p id="status"></p>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

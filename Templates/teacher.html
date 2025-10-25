@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thống kê cảm xúc học sinh</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Thống kê cảm xúc học sinh</h1>
+
+    <div class="stats">
+      <p>😊 Vui: {{ counter.get('vui', 0) }}</p>
+      <p>😢 Buồn: {{ counter.get('buồn', 0) }}</p>
+      <p>😠 Tức giận: {{ counter.get('tức giận', 0) }}</p>
+    </div>
+
+    <h2>🎧 Danh sách ghi âm</h2>
+    <table>
+      <tr><th>Thời gian</th><th>Cảm xúc</th><th>Nghe ghi âm</th></tr>
+      {% for e in emotions %}
+      <tr>
+        <td>{{ e.time }}</td>
+        <td>{{ e.emotion }}</td>
+        <td>
+          {% if e.audio %}
+          <audio controls src="{{ '/' + e.audio }}"></audio>
+          {% else %}
+          (Không có ghi âm)
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
